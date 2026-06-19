@@ -1,0 +1,75 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100vw;
+    /* Uses the maximum screen height, ignoring temporary system overlay bars */
+    height: 100lvh; 
+    overflow: hidden;
+    background: #000;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    /* Locks the window layer to prevent mobile bounce or scrolling shifts */
+    position: fixed;
+    top: 0;
+    left: 0;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Ensures your layout takes advantage of edge-to-edge styling behind notches */
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+#logo-container {
+    text-align: center;
+    opacity: 0;
+    animation: logoAnimation 5s ease-in-out forwards;
+    /* Prevents any minor layout shifting from changing the text wrap */
+    white-space: nowrap; 
+}
+
+#game-title {
+    color: white;
+    font-size: 4rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+#game-author {
+    color: #cccccc;
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+@keyframes logoAnimation {
+    0% {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    20% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    80% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.05);
+    }
+}

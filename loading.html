@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>Game Loading Screen</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#000;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    position:relative;
+}
+
+#bg{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    user-select:none;
+    pointer-events:none;
+}
+
+#overlay{
+    position:fixed;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:center;
+    padding-bottom:10px;
+}
+
+#loadingText{
+    color:white;
+    font-size:16px; /* smaller */
+    font-weight:bold;
+    margin-bottom:8px;
+    text-shadow:0 0 10px rgba(0,0,0,0.8);
+    animation:smoothBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes smoothBlink{
+    0%{
+        opacity:1;
+    }
+    50%{
+        opacity:0.25;
+    }
+    100%{
+        opacity:1;
+    }
+}
+
+#barContainer{
+    width:80%;
+    max-width:600px;
+    height:10px;
+    border:2px solid rgba(255,255,255,0.9);
+    background:rgba(255,255,255,0.15);
+}
+
+#bar{
+    width:0%;
+    height:100%;
+    background:white;
+}
+
+#percent{
+    color:white;
+    margin-top:8px;
+    font-size:14px; /* smaller */
+    font-weight:bold;
+    text-shadow:0 0 10px rgba(0,0,0,0.8);
+}
+</style>
+</head>
+<body>
+
+<img id="bg" src="https://i.ibb.co/sd58ppxM/splash.jpg" alt="Splash">
+
+<div id="overlay">
+    <div id="loadingText">Loading...</div>
+
+    <div id="barContainer">
+        <div id="bar"></div>
+    </div>
+
+    <div id="percent">0%</div>
+</div>
+
+<script>
+const bar = document.getElementById("bar");
+const percent = document.getElementById("percent");
+
+let start = performance.now();
+
+function animate(now){
+    let elapsed = now - start;
+
+    if(elapsed <= 3000){
+        // 0% -> 75% in 3 sec
+        let progress = (elapsed / 3000) * 75;
+        update(progress);
+        requestAnimationFrame(animate);
+    }
+    else{
+        update(75);
+
+        // Freeze 2 sec
+        setTimeout(()=>{
+            update(100);
+
+            // Wait 0.5 sec at 100%
+            setTimeout(()=>{
+                console.log("Loading Complete");
+                // Place next-screen code here
+            },500);
+
+        },2000);
+    }
+}
+
+function update(value){
+    bar.style.width = value + "%";
+    percent.textContent = Math.floor(value) + "%";
+}
+
+requestAnimationFrame(animate);
+</script>
+
+</body>
+</html>
